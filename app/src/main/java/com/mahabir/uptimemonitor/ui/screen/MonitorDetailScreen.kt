@@ -326,6 +326,14 @@ fun CheckRow(check: CheckEntity) {
                 fontSize = 13.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            if (check.status == "down" && check.errorType != null) {
+                Text(
+                    if (check.errorType == "network") "NET" else "SITE",
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = if (check.errorType == "network") StatusPaused else StatusDown
+                )
+            }
             Text(
                 check.status.uppercase(),
                 fontSize = 12.sp,

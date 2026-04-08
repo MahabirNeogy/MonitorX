@@ -23,5 +23,6 @@ data class CheckEntity(
     val statusCode: Int? = null,
     val responseTimeMs: Long? = null,
     val errorMessage: String? = null,
+    val errorType: String? = null, // "network" or "site" — null when status is "up"
     val checkedAt: Long = System.currentTimeMillis()
 )
